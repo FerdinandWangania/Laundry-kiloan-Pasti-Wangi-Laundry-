@@ -62,11 +62,9 @@ flutter build apk --release
 
 ## Screenshot
 
-> Ganti file di `docs/screenshots/` dengan screenshot HP sendiri (minimal 4).
-
-| Dashboard | Pesanan | Detail | Laporan |
-| --- | --- | --- | --- |
-| ![Dashboard](docs/screenshots/dashboard.png) | ![Pesanan](docs/screenshots/orders.png) | ![Detail](docs/screenshots/detail.png) | ![Laporan](docs/screenshots/report.png) |
+| Dashboard | Pesanan | Detail | Laporan | Pelanggan |
+| --- | --- | --- | --- | --- |
+| ![Dashboard](docs/screenshots/dashboard.png) | ![Pesanan](docs/screenshots/orders.png) | ![Detail](docs/screenshots/detail.png) | ![Laporan](docs/screenshots/report.png) | ![Pelanggan](docs/screenshots/customers.png) |
 
 ## Struktur folder
 
