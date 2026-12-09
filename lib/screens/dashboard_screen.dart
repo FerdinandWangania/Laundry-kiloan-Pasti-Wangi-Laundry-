@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../logic/shop_profile.dart';
 import '../models/laundry_order.dart';
 import '../providers/app_state.dart';
 import '../widgets/app_theme.dart';
@@ -53,19 +54,19 @@ class DashboardScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 12),
-                  const Expanded(
+                  Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Laundry Kiloan',
-                          style: TextStyle(
+                          ShopProfile.shopName,
+                          style: const TextStyle(
                             fontSize: 12,
                             color: AppColors.inkSoft,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
-                        Text(
+                        const Text(
                           'Halo, Kasir',
                           style: TextStyle(
                             fontSize: 20,
@@ -75,16 +76,6 @@ class DashboardScreen extends StatelessWidget {
                         ),
                       ],
                     ),
-                  ),
-                  Container(
-                    width: 44,
-                    height: 44,
-                    decoration: BoxDecoration(
-                      color: AppColors.surface,
-                      borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: AppColors.line),
-                    ),
-                    child: const Icon(Icons.notifications_outlined),
                   ),
                 ],
               ),

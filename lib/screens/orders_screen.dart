@@ -43,17 +43,6 @@ class _OrdersScreenState extends State<OrdersScreen> {
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-              child: Text(
-                'Pesanan ${_filter == null ? 'Semua' : _filter!.label}',
-                style: const TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: -0.5,
-                ),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
               child: TextField(
                 decoration: const InputDecoration(
                   prefixIcon: Icon(Icons.search),
@@ -90,7 +79,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
                   ? EmptyState(
                       title: 'Tidak ada pesanan',
                       subtitle: _filter == null
-                          ? 'Belum ada pesanan. Tekan + untuk membuat pesanan.'
+                          ? 'Belum ada pesanan. Buat pesanan pertama.'
                           : 'Tidak ada pesanan berstatus ${_filter!.label}.',
                       actionLabel: 'Buat pesanan',
                       onAction: () {
