@@ -91,7 +91,3 @@ test/
 - `intl` (`id_ID`) untuk format Rupiah & tanggal
 - `url_launcher` untuk nota WhatsApp (bonus)
 
-## Demo
-
-- Video demo 3–5 menit: tunjukkan tambah pelanggan → buat pesanan → filter status → ubah status → laporan harian → kirim WA → jalankan `flutter test`.
-- Saat demo dosen, yang diubah live misalnya `regularPricePerKg` atau lama estimasi di `lib/logic/laundry_pricing.dart`, lalu jalankan ulang test.
