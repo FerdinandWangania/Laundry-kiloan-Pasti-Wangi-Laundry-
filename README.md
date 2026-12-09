@@ -74,10 +74,13 @@ lib/
   models/       Customer + LaundryOrder (fromMap/toMap, fromJson/toJson)
   services/     StorageService (shared_preferences, persist lokal)
   providers/    AppState (Provider/ChangeNotifier)
-  screens/      Dashboard, Orders, OrderForm, OrderDetail, Customers, Report
-  widgets/      Format Rupiah/tanggal, StatusChip, Empty/Loading/Error states
+  screens/      Dashboard, Orders, OrderForm, OrderDetail, Customers,
+                CustomerHistory, Report
+  widgets/      AppTheme, Format Rupiah/tanggal, StatusChip,
+                Empty/Loading/Error states, WA actions
 test/
   laundry_pricing_test.dart  (13 unit test, termasuk 3 contoh wajib)
+  wa_nota_test.dart          (4 unit test nota + pesan siap diambil)
 ```
 
 ## Teknologi
