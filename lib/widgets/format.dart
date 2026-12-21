@@ -14,9 +14,7 @@ String formatRupiah(int amount) {
   return fmt.format(amount);
 }
 
-String formatKg(double kg) {
-  return '${kg.toStringAsFixed(kg.truncateToDouble() == kg ? 0 : 1)} kg';
-}
+String formatKg(double kg) => '${formatWeight(kg)} kg';
 
 String formatDate(DateTime d) {
   return DateFormat('d MMM yyyy, HH:mm', 'id_ID').format(d);

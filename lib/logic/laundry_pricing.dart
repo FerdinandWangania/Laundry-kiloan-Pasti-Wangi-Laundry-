@@ -8,6 +8,8 @@
 /// - Estimasi selesai: reguler 2 hari, express 1 hari.
 enum ServiceType { reguler, express }
 
+String formatWeight(double kg) => kg.toStringAsFixed(1).replaceAll('.', ',');
+
 class LaundryPricing {
   static const double regularPricePerKg = 7000;
   static const double minBilledKg = 2.0;

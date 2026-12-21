@@ -87,14 +87,7 @@ class AppState extends ChangeNotifier {
       name: name.trim(),
       phone: phone.trim(),
     );
-    // Sinkronkan nama pelanggan ke pesanan yang sudah ada.
-    for (var i = 0; i < _orders.length; i++) {
-      if (_orders[i].customerId == id) {
-        _orders[i] = _orders[i].copyWith(customerName: name.trim());
-      }
-    }
     await _persistCustomers();
-    await _persistOrders();
     notifyListeners();
   }
 

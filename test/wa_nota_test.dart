@@ -23,6 +23,8 @@ void main() {
       expect(text, contains('Nama : Dilan'));
       expect(text, contains('No Nota : ABC123.281126.1607'));
       expect(text, contains('KILOAN REGULER'));
+      expect(text, contains('Berat (kg) = 2,3'));
+      expect(text, contains('Berat ditagih = 2,5'));
       expect(text, contains('Subtotal = Rp17.500'));
       expect(text, contains('Bayar = Rp17.500'));
       expect(text, contains('Perkiraan Selesai'));

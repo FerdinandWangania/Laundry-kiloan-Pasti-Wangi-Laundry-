@@ -8,7 +8,9 @@ void main() {
       expect(LaundryPricing.billedWeight(2.3), 2.5);
       expect(
         LaundryPricing.calculatePrice(
-            weightKg: 2.3, service: ServiceType.reguler),
+          weightKg: 2.3,
+          service: ServiceType.reguler,
+        ),
         17500,
       );
     });
@@ -17,7 +19,9 @@ void main() {
       expect(LaundryPricing.billedWeight(1.2), 2.0);
       expect(
         LaundryPricing.calculatePrice(
-            weightKg: 1.2, service: ServiceType.reguler),
+          weightKg: 1.2,
+          service: ServiceType.reguler,
+        ),
         14000,
       );
     });
@@ -25,7 +29,9 @@ void main() {
     test('3 kg express: Rp31.500', () {
       expect(
         LaundryPricing.calculatePrice(
-            weightKg: 3, service: ServiceType.express),
+          weightKg: 3,
+          service: ServiceType.express,
+        ),
         31500,
       );
     });
@@ -45,16 +51,22 @@ void main() {
       expect(LaundryPricing.billedWeight(0.3), 2.0);
       expect(
         LaundryPricing.calculatePrice(
-            weightKg: 0.3, service: ServiceType.reguler),
+          weightKg: 0.3,
+          service: ServiceType.reguler,
+        ),
         14000,
       );
     });
 
     test('express = 1,5x reguler untuk berat sama', () {
       final reguler = LaundryPricing.calculatePrice(
-          weightKg: 2, service: ServiceType.reguler);
+        weightKg: 2,
+        service: ServiceType.reguler,
+      );
       final express = LaundryPricing.calculatePrice(
-          weightKg: 2, service: ServiceType.express);
+        weightKg: 2,
+        service: ServiceType.express,
+      );
       expect(reguler, 14000);
       expect(express, 21000);
     });
@@ -70,12 +82,16 @@ void main() {
       final received = DateTime(2026, 1, 5, 10, 0);
       expect(
         LaundryPricing.estimateDone(
-            received: received, service: ServiceType.reguler),
+          received: received,
+          service: ServiceType.reguler,
+        ),
         DateTime(2026, 1, 7, 10, 0),
       );
       expect(
         LaundryPricing.estimateDone(
-            received: received, service: ServiceType.express),
+          received: received,
+          service: ServiceType.express,
+        ),
         DateTime(2026, 1, 6, 10, 0),
       );
     });
@@ -118,13 +134,18 @@ void main() {
     test('validasi nomor HP', () {
       expect(LaundryPricing.isValidPhone('08123456789'), isTrue);
       expect(LaundryPricing.isValidPhone('123'), isFalse);
-      expect(
-          LaundryPricing.normalizePhoneForWa('08123456789'), '628123456789');
+      expect(LaundryPricing.normalizePhoneForWa('08123456789'), '628123456789');
     });
 
     test('dailyRevenue menjumlahkan harga', () {
       expect(LaundryPricing.dailyRevenue([17500, 14000, 31500]), 63000);
       expect(LaundryPricing.dailyRevenue([]), 0);
+    });
+
+    test('format berat selalu 1 desimal dengan koma', () {
+      expect(formatWeight(2.3), '2,3');
+      expect(formatWeight(2.0), '2,0');
+      expect(formatWeight(3), '3,0');
     });
   });
 }

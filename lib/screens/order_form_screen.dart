@@ -25,6 +25,7 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
   final _noteController = TextEditingController();
   final _customerCtrl = TextEditingController();
   bool _saving = false;
+  DateTime? _receivedAt;
 
   @override
   void initState() {
@@ -41,6 +42,7 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
       final customer = state.findCustomer(order.customerId);
       setState(() {
         _customerId = order.customerId;
+        _receivedAt = order.createdAt;
         _customerCtrl.text = customer == null
             ? order.customerName
             : '${customer.name} (${customer.phone})';
@@ -69,7 +71,7 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
       appBar: AppBar(title: Text(isEdit ? 'Ubah pesanan' : 'Pesanan baru')),
       body: Consumer<AppState>(
         builder: (context, state, _) {
-          if (state.customers.isEmpty) {
+          if (widget.orderId == null && state.customers.isEmpty) {
             return const Center(
               child: Padding(
                 padding: EdgeInsets.all(24),
@@ -80,11 +82,8 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
               ),
             );
           }
-          // Pastikan dropdown valid.
-          if (_customerId != null && state.findCustomer(_customerId!) == null) {
-            _customerId = null;
-            if (_customerCtrl.text.isNotEmpty) _customerCtrl.clear();
-          }
+          final customerMissing =
+              _customerId != null && state.findCustomer(_customerId!) == null;
 
           int? previewPrice;
           double? previewBilled;
@@ -98,7 +97,7 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
                 service: _service,
               );
               previewDone = LaundryPricing.estimateDone(
-                received: DateTime.now(),
+                received: _receivedAt ?? DateTime.now(),
                 service: _service,
               );
             } catch (_) {}
@@ -113,10 +112,13 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
                   controller: _customerCtrl,
                   readOnly: true,
                   onTap: () => _pickCustomer(state),
-                  decoration: const InputDecoration(
+                  decoration: InputDecoration(
                     labelText: 'Pelanggan',
                     hintText: 'Pilih pelanggan',
-                    suffixIcon: Icon(Icons.keyboard_arrow_down),
+                    helperText: customerMissing
+                        ? 'Pelanggan sudah dihapus. Nama pada pesanan tetap dipakai.'
+                        : null,
+                    suffixIcon: const Icon(Icons.keyboard_arrow_down),
                   ),
                   validator: (v) => _customerId == null
                       ? 'Pilih pelanggan terlebih dahulu'
